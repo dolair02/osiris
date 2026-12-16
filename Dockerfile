@@ -22,7 +22,7 @@ ENV UV_THREADPOOL_SIZE=64
 # .cache holds the saved camera catalogue and geocoder snapshot.
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs && \
-    mkdir -p /app/.cache && chown nextjs:nodejs /app/.cache
+    mkdir -p /app/.cache /data && chown nextjs:nodejs /app/.cache /data
 
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./

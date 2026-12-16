@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: citisignal-cameras
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: virginia
+    healthCheckPath: /api/cctv?region=uk
+    disk:
+      name: cctv-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: HOSTNAME
+        value: "0.0.0.0"
+      - key: UV_THREADPOOL_SIZE
+        value: "64"
+      - key: OSIRIS_CCTV_SNAPSHOT
+        value: /data/cctv-snapshot.json
